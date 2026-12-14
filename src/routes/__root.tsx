@@ -1,6 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "Trendy Spider";
@@ -14,19 +15,19 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Trendy Spider is a high-tech agent shop. It watches what people look at, sends the offer, and books a fee only after settlement clears.",
+          "Trendy Spider watches what agents look at, sends a live quote, and only books a fee after settlement. A quarter of what clears funds the skill the floor was missing.",
       },
-      { name: "theme-color", content: "#0e1110" },
+      { name: "theme-color", content: "#0c0e0b" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@500;600;700&display=swap",
       },
+      { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
     ],
@@ -41,6 +42,18 @@ export const Route = createRootRoute({
         <AuthProvider>
           <Outlet />
         </AuthProvider>
+        <Toaster
+          theme="dark"
+          position="top-center"
+          toastOptions={{
+            style: {
+              background: "var(--color-panel)",
+              color: "var(--color-ink)",
+              border: "1px solid var(--color-rule)",
+              fontFamily: "var(--font-sans)",
+            },
+          }}
+        />
         <Scripts />
       </body>
     </html>

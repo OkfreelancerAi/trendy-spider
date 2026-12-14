@@ -1,4 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Floor } from "@/components/shop/floor";
+import { SpiderApp } from "@/components/spider/app";
 
-export const Route = createFileRoute("/")({ component: Floor });
+export const Route = createFileRoute("/")({ component: Home });
+
+function Home() {
+  return <SpiderApp />;
+}
